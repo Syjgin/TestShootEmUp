@@ -426,8 +426,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8772693fee2e452d846cbdbaf967707, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _playerSettings: {fileID: 11400000, guid: 5faf0f081c4e03af3a860a2c1e94b3b0, type: 2}
+  heroSettings: {fileID: 11400000, guid: 5faf0f081c4e03af3a860a2c1e94b3b0, type: 2}
   _enemySettings: {fileID: 11400000, guid: 0eb6a49d8e6ab4109bed41c73bfa8b2d, type: 2}
+  _prefabLocator: {fileID: 11400000, guid: 0e482043ff9ac2e8c85742a5b07de17b, type: 2}
 --- !u!4 &844314404
 Transform:
   m_ObjectHideFlags: 0

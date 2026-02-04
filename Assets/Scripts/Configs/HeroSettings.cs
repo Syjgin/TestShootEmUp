@@ -2,8 +2,8 @@ using UnityEngine;
 
 namespace Configs
 {
-    [CreateAssetMenu(fileName = "PlayerSettings", menuName = "Configs/Player Settings", order = 1)]
-    public class PlayerSettings : ScriptableObject
+    [CreateAssetMenu(fileName = "HeroSettings", menuName = "Configs/Hero Settings", order = 1)]
+    public class HeroSettings : ScriptableObject
     {
         [Header("Health Settings")]
         [field: SerializeField] public int MaxHealth { get; private set; } = 100;
