@@ -6,7 +6,7 @@ using Leopotam.EcsLite;
 using SevenBoldPencil.EasyEvents;
 using Views;
 
-namespace Systems
+namespace Systems.Hero
 {
     public class HeroInitHpSystem : IEcsInitSystem, IEcsRunSystem
     {
@@ -24,7 +24,7 @@ namespace Systems
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _heroFilter = world.Filter<Hero>().End();
+            _heroFilter = world.Filter<Components.Hero>().End();
         }
 
         public void Run(IEcsSystems systems)

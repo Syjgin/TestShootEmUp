@@ -151,6 +151,7 @@ GameObject:
   - component: {fileID: 3183970684709244740}
   - component: {fileID: 7755648292930118693}
   - component: {fileID: 8780556902657484555}
+  - component: {fileID: 7810960302811313157}
   m_Layer: 0
   m_Name: Hero
   m_TagString: Untagged
@@ -288,3 +289,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   <Rigidbody>k__BackingField: {fileID: 7755648292930118693}
+--- !u!114 &7810960302811313157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5282222171604558137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22873e7af1ea41a1948b7c5265e81921, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <Camera>k__BackingField: {fileID: 4823184528202925004}

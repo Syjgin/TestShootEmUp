@@ -11,7 +11,7 @@ namespace Systems
         private EventsBus _eventsBus;
         private EcsFilter _hpChangedFilter;
         private EcsPool<Hp> _hpPool;
-        private EcsPool<Hero> _heroPool;
+        private EcsPool<Components.Hero> _heroPool;
         private EcsPool<HpChanged> _hpChangedPool;
 
         public void Init(IEcsSystems systems)
@@ -22,7 +22,7 @@ namespace Systems
             var world = systems.GetWorld();
             _hpChangedFilter = world.Filter<HpChanged>().End();
             _hpPool = world.GetPool<Hp>();
-            _heroPool = world.GetPool<Hero>();
+            _heroPool = world.GetPool<Components.Hero>();
             _hpChangedPool = world.GetPool<HpChanged>();
         }
 

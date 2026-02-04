@@ -1,30 +1,31 @@
 using Bootstrap;
-using Components;
 using Configs;
 using Events;
 using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
-using UnityEngine;
+using UnityEngine.InputSystem;
 using Views;
 
-namespace Systems
+namespace Systems.Hero
 {
     public class HeroSpawnSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EventsBus _eventsBus;
         private ObjectPool<MovableObject> _heroPool;
         private EcsFilter _heroFilter;
-        private EcsPool<Hero> _heroPoolComponent;
+        private EcsPool<Components.Hero> _heroPoolComponent;
+        private PlayerInput _playerInput;
 
         public void Init(IEcsSystems systems)
         {
             var sharedData = systems.GetShared<SharedData>();
             _eventsBus = sharedData.EventsBus;
+            _playerInput = sharedData.PlayerInput;
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPool);
             var world = systems.GetWorld();
-            _heroPoolComponent = world.GetPool<Hero>();
-            _heroFilter = world.Filter<Hero>().End();
+            _heroPoolComponent = world.GetPool<Components.Hero>();
+            _heroFilter = world.Filter<Components.Hero>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -39,7 +40,9 @@ namespace Systems
 
             var newEntity = systems.GetWorld().NewEntity();
             _heroPoolComponent.Add(newEntity);
-            _heroPool.GetObject(newEntity);
+            var heroPrefab = _heroPool.CreateObject(newEntity);
+            var cameraReference = heroPrefab.GetComponent<CameraReference>();
+            _playerInput.camera = cameraReference.Camera;
         }
     }
 }

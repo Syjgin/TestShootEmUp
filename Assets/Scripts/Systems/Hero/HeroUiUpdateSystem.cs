@@ -7,7 +7,7 @@ using Pools;
 using SevenBoldPencil.EasyEvents;
 using Views;
 
-namespace Systems
+namespace Systems.Hero
 {
     public class HeroUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
     {
@@ -22,11 +22,11 @@ namespace Systems
             _eventsBus = sharedData.EventsBus;
             
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO_UI, out ObjectPool<HeroUi> heroUiPool);
-            _heroUi = heroUiPool.GetObject(-1);
+            _heroUi = heroUiPool.CreateObject(-1);
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _heroFilter = world.Filter<Hp>().Inc<Hero>().End();
+            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().End();
         }
 
         public void Run(IEcsSystems systems)

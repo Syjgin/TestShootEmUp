@@ -15,11 +15,11 @@ namespace Events
             Down = 8,
         }
 
-        public readonly Direction Value;
+        public readonly Direction MoveDirection;
         
-        public PlayerMoveEvent (Direction value)
+        public PlayerMoveEvent (Direction moveDirection)
         {
-            Value = value;
+            MoveDirection = moveDirection;
         }
     }
 }

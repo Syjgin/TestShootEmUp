@@ -5,7 +5,9 @@ using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
 using Systems;
+using Systems.Hero;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Views;
 
 namespace Bootstrap
@@ -16,6 +18,7 @@ namespace Bootstrap
         [SerializeField] private EnemySettings _enemySettings;
         [SerializeField] private PrefabLocator _prefabLocator;
         [SerializeField] private GameObject _uiRoot;
+        [SerializeField] private PlayerInput _playerInput;
         private EcsWorld _world;
         private IEcsSystems _updateRunSystems;
         private IEcsSystems _fixedUpdateRunSystems;
@@ -36,7 +39,7 @@ namespace Bootstrap
             poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
             poolSet.RegisterPool(PrefabConsts.HERO_UI, heroUiPool);
             
-            var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus);
+            var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus, _playerInput);
             _updateRunSystems = new EcsSystems(_world, sharedData);
             _updateRunSystems
                 .Add(new FirstLaunchSystem())
@@ -44,6 +47,8 @@ namespace Bootstrap
                 .Add(new HeroInitHpSystem())
                 .Add(new HpChangeApplySystem())
                 .Add(new HeroUiUpdateSystem())
+                .Add(new PlayerInputSystem())
+                .Add(new HeroMoveSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
