@@ -1,9 +1,11 @@
 using Bootstrap;
 using Components;
+using Configs;
 using Events;
 using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
+using UnityEngine;
 using Views;
 
 namespace Systems
@@ -19,8 +21,7 @@ namespace Systems
         {
             var sharedData = systems.GetShared<SharedData>();
             _eventsBus = sharedData.EventsBus;
-            _heroPool = sharedData.HeroPool;
-            
+            sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPool);
             var world = systems.GetWorld();
             _heroPoolComponent = world.GetPool<Hero>();
             _heroFilter = world.Filter<Hero>().End();

@@ -3,39 +3,25 @@ using UnityEngine;
 
 namespace Pools
 {
-    public class ObjectPool<T> where T : MonoBehaviour
+    public class ObjectPool<T> : IPool where T : MonoBehaviour
     {
         private readonly GameObject _prefab;
         private readonly int _initialSize;
         private readonly List<T> _pooledObjects;
         private readonly Dictionary<int, T> _activeObjects;
+        private readonly Transform _parent;
 
-        public ObjectPool(GameObject prefab, int initialSize = 10)
+        public ObjectPool(GameObject prefab, int initialSize = 10, Transform parent = null)
         {
             _prefab = prefab;
             _initialSize = initialSize;
+            _parent = parent;
             _pooledObjects = new List<T>();
             _activeObjects = new Dictionary<int, T>();
 
             InitializePool();
         }
-
-        private void InitializePool()
-        {
-            for (int i = 0; i < _initialSize; i++)
-            {
-                CreatePooledObject();
-            }
-        }
-
-        private void CreatePooledObject()
-        {
-            GameObject instance = Object.Instantiate(_prefab);
-            instance.SetActive(false);
-            T component = instance.GetComponent<T>();
-            _pooledObjects.Add(component);
-        }
-
+        
         public T GetObject(int entity)
         {
             T obj;
@@ -72,6 +58,23 @@ namespace Pools
         public bool TryGetObjectByEntity(int entity, out T result)
         {
             return _activeObjects.TryGetValue(entity, out result);
+        }
+
+        private void InitializePool()
+        {
+            for (int i = 0; i < _initialSize; i++)
+            {
+                CreatePooledObject();
+            }
+        }
+
+        private void CreatePooledObject()
+        {
+            GameObject instance = null;
+            instance = _parent != null ? Object.Instantiate(_prefab, _parent) : Object.Instantiate(_prefab);
+            instance.SetActive(false);
+            T component = instance.GetComponent<T>();
+            _pooledObjects.Add(component);
         }
     }
 }

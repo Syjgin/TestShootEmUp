@@ -1,3 +1,4 @@
+using Components;
 using Configs;
 using Events;
 using Leopotam.EcsLite;
@@ -14,22 +15,35 @@ namespace Bootstrap
         [SerializeField] private HeroSettings heroSettings;
         [SerializeField] private EnemySettings _enemySettings;
         [SerializeField] private PrefabLocator _prefabLocator;
+        [SerializeField] private GameObject _uiRoot;
         private EcsWorld _world;
-        private IEcsSystems _systems;
+        private IEcsSystems _updateRunSystems;
+        private IEcsSystems _fixedUpdateRunSystems;
 
         void Start()
         {
             _prefabLocator.InitializeCache();
             _world = new EcsWorld();
             var eventsBus = new EventsBus();
+            
             var heroPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.HERO), 1);
             var enemyPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY));
             var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
-            var sharedData = new SharedData(heroSettings, _enemySettings, heroPool, enemyPool, moneyPool, eventsBus);
-            _systems = new EcsSystems(_world, sharedData);
-            _systems
+            var heroUiPool = new ObjectPool<HeroUi>(_prefabLocator.GetPrefabById(PrefabConsts.HERO_UI), 1, _uiRoot.transform);
+            var poolSet = new PoolSet();
+            poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
+            poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
+            poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
+            poolSet.RegisterPool(PrefabConsts.HERO_UI, heroUiPool);
+            
+            var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus);
+            _updateRunSystems = new EcsSystems(_world, sharedData);
+            _updateRunSystems
                 .Add(new FirstLaunchSystem())
                 .Add(new HeroSpawnSystem())
+                .Add(new HeroInitHpSystem())
+                .Add(new HpChangeApplySystem())
+                .Add(new HeroUiUpdateSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
@@ -42,30 +56,38 @@ namespace Bootstrap
                     .IncSingleton<PlayerMoveEvent>()
                     .IncSingleton<GameOverEvent>()
                     .IncSingleton<RestartEvent>()
+                    .IncSingleton<HeroHpChangedEvent>()
                 )
                 .Init();
+            
+            _fixedUpdateRunSystems = new EcsSystems(_world);
+            _fixedUpdateRunSystems.Init();
         }
 
         void Update()
         {
-            // process systems here.
-            _systems?.Run();
+            _updateRunSystems?.Run();
+        }
+
+        void FixedUpdate()
+        {
+            _fixedUpdateRunSystems?.Run();
         }
 
         void OnDestroy()
         {
-            if (_systems != null)
+            if (_updateRunSystems != null)
             {
-                // list of custom worlds will be cleared
-                // during IEcsSystems.Destroy(). so, you
-                // need to save it here if you need.
-                _systems.Destroy();
-                _systems = null;
+                _updateRunSystems.Destroy();
+                _updateRunSystems = null;
             }
 
-            // cleanup custom worlds here.
-
-            // cleanup default world.
+            if (_fixedUpdateRunSystems != null)
+            {
+                _fixedUpdateRunSystems.Destroy();
+                _fixedUpdateRunSystems = null;
+            }
+            
             if (_world != null)
             {
                 _world.Destroy();

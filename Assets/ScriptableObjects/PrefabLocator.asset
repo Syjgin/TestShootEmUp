@@ -19,3 +19,5 @@ MonoBehaviour:
     Prefab: {fileID: 520199966394905596, guid: babeed05c9b4ded72ba07e854e042763, type: 3}
   - Id: money
     Prefab: {fileID: 8857289579089796380, guid: 44517ca3331b5b94683b0d80018645a7, type: 3}
+  - Id: hero_ui
+    Prefab: {fileID: 7274394533633381298, guid: ae28a84350f9f5911b4f1937a67d0a3f, type: 3}

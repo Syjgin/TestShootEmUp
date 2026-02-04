@@ -5,5 +5,6 @@ namespace Configs
         public const string HERO = "hero";
         public const string ENEMY = "enemy";
         public const string MONEY = "money";
+        public const string HERO_UI = "hero_ui";
     }
 }

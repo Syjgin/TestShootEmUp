@@ -1,0 +1,41 @@
+using Bootstrap;
+using Components;
+using Configs;
+using Events;
+using Leopotam.EcsLite;
+using SevenBoldPencil.EasyEvents;
+using Views;
+
+namespace Systems
+{
+    public class HeroInitHpSystem : IEcsInitSystem, IEcsRunSystem
+    {
+        private EventsBus _eventsBus;
+        private HeroSettings _heroSettings;
+        private EcsFilter _heroFilter;
+        private EcsPool<Hp> _hpPool;
+        private HeroUi _heroUi;
+
+        public void Init(IEcsSystems systems)
+        {
+            var sharedData = systems.GetShared<SharedData>();
+            _eventsBus = sharedData.EventsBus;
+            _heroSettings = sharedData.HeroSettings;
+            
+            var world = systems.GetWorld();
+            _hpPool = world.GetPool<Hp>();
+            _heroFilter = world.Filter<Hero>().End();
+        }
+
+        public void Run(IEcsSystems systems)
+        {
+            if (!_eventsBus.HasEventSingleton<RestartEvent>()) return;
+
+            foreach (var entity in _heroFilter)
+            {
+                _hpPool.Add(entity).Init(_heroSettings.MaxHealth);
+                _eventsBus.NewEventSingleton<HeroHpChangedEvent>();
+            }
+        }
+    }
+}
