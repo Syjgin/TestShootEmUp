@@ -16,4 +16,5 @@ MonoBehaviour:
   <Speed>k__BackingField: 6
   <DamagePerSecond>k__BackingField: 5
   <SpawnInterval>k__BackingField: 7
+  <SpawnDistanceFromHero>k__BackingField: 20
   <CoinDropChance>k__BackingField: 0.5

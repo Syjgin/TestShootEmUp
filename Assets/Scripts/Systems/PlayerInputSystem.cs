@@ -1,4 +1,5 @@
 using Bootstrap;
+using Components;
 using Events;
 using Leopotam.EcsLite;
 using SevenBoldPencil.EasyEvents;
@@ -12,6 +13,8 @@ namespace Systems
         private PlayerInput _playerInput;
         private EventsBus _eventsBus;
         private InputAction _moveAction;
+        private EcsPool<GameState> _gameStatePool;
+        private EcsFilter _gameStateFilter;
         private PlayerMoveEvent.Direction _direction;
 
         public void Init(IEcsSystems systems)
@@ -21,6 +24,11 @@ namespace Systems
             _eventsBus = sharedData.EventsBus;
 
             _moveAction = _playerInput.actions["Move"];
+            
+            var world = systems.GetWorld();
+            _gameStatePool = world.GetPool<GameState>();
+            _gameStateFilter = world.Filter<GameState>().End();
+            
             _moveAction.performed += OnMovePerformed;
             _moveAction.canceled += OnMoveCanceled;
         }
@@ -65,6 +73,12 @@ namespace Systems
         {
             if(_direction == PlayerMoveEvent.Direction.None)
                 return;
+            foreach (var entity in _gameStateFilter)
+            {
+                ref var gameState = ref _gameStatePool.Get(entity);
+                if (!gameState.IsRunning)
+                    return;
+            }
             _eventsBus.NewEventSingleton<PlayerMoveEvent>() = new PlayerMoveEvent(_direction);
         }
     }

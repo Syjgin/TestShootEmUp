@@ -16,6 +16,7 @@ namespace Configs
         
         [Header("Spawn Settings")]
         [field: SerializeField] public float SpawnInterval { get; private set; } = 7f;
+        [field: SerializeField] public float SpawnDistanceFromHero { get; private set; } = 10f;
         
         [Header("Loot Settings")]
         [field: SerializeField] public float CoinDropChance { get; private set; } = 0.5f;
