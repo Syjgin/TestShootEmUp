@@ -5,6 +5,7 @@ using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
 using Systems;
+using Systems.Enemy;
 using Systems.Hero;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -42,7 +43,8 @@ namespace Bootstrap
                 .Add(new HeroHpUiUpdateSystem())
                 .Add(new PlayerInputSystem())
                 .Add(new HeroMoveSystem())
-                .Add(new Systems.Enemy.EnemySpawnSystem())
+                .Add(new EnemySpawnSystem())
+                .Add(new EnemyHpUiUpdateSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
