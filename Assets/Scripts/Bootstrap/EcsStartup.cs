@@ -5,6 +5,7 @@ using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
 using Systems;
+using Systems.Bullet;
 using Systems.Enemy;
 using Systems.Hero;
 using UnityEngine;
@@ -39,6 +40,7 @@ namespace Bootstrap
                 .Add(new FirstLaunchSystem())
                 .Add(new HeroSpawnSystem())
                 .Add(new HeroInitHpSystem())
+                .Add(new BulletSpawnSystem())
                 .Add(new HpChangeApplySystem())
                 .Add(new HeroHpUiUpdateSystem())
                 .Add(new PlayerInputSystem())

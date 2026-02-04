@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Views
 {
-    public class TriggerableObject : MonoBehaviour
+    public class TriggerableObject : MovableObject
     {
         public delegate void OnTriggerDelegate(Collider other, bool isEnter);
         public event OnTriggerDelegate TriggeredEvent;

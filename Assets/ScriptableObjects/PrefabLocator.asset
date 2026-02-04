@@ -25,3 +25,5 @@ MonoBehaviour:
     Prefab: {fileID: 218211313558063821, guid: ba6691ad2723f4169bdff788c80e2f1c, type: 3}
   - Id: enemy_ui
     Prefab: {fileID: 7274394533633381298, guid: 84f1692364a987710a71170d4e1d9fe6, type: 3}
+  - Id: bullet
+    Prefab: {fileID: 2529545934251251913, guid: 3a4403547ea0bd2558d79748ebb441dd, type: 3}
