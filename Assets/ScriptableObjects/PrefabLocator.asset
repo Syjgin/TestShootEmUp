@@ -21,3 +21,5 @@ MonoBehaviour:
     Prefab: {fileID: 8857289579089796380, guid: 44517ca3331b5b94683b0d80018645a7, type: 3}
   - Id: hero_ui
     Prefab: {fileID: 7274394533633381298, guid: ae28a84350f9f5911b4f1937a67d0a3f, type: 3}
+  - Id: level
+    Prefab: {fileID: 218211313558063821, guid: ba6691ad2723f4169bdff788c80e2f1c, type: 3}

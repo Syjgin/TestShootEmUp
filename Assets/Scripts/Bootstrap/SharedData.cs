@@ -14,17 +14,15 @@ namespace Bootstrap
         public readonly EnemySettings EnemySettings;
         public readonly PoolSet PoolSet;
         public readonly PlayerInput PlayerInput;
-        public readonly BordersGeometryProvider BordersGeometryProvider;
 
         public SharedData(HeroSettings heroSettings, EnemySettings enemySettings, PoolSet poolSet,
-            EventsBus eventsBus, PlayerInput playerInput, BordersGeometryProvider bordersGeometryProvider)
+            EventsBus eventsBus, PlayerInput playerInput)
         {
             HeroSettings = heroSettings;
             EnemySettings = enemySettings;
             PoolSet = poolSet;
             EventsBus = eventsBus;
             PlayerInput = playerInput;
-            BordersGeometryProvider = bordersGeometryProvider;
         }
     }
 }

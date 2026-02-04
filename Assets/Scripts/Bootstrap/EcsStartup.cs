@@ -19,7 +19,6 @@ namespace Bootstrap
         [SerializeField] private PrefabLocator _prefabLocator;
         [SerializeField] private GameObject _uiRoot;
         [SerializeField] private PlayerInput _playerInput;
-        [SerializeField] private BordersGeometryProvider _bordersGeometryProvider;
         
         private EcsWorld _world;
         private IEcsSystems _updateRunSystems;
@@ -35,13 +34,15 @@ namespace Bootstrap
             var enemyPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY));
             var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
             var heroUiPool = new ObjectPool<HeroUi>(_prefabLocator.GetPrefabById(PrefabConsts.HERO_UI), 1, _uiRoot.transform);
+            var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
             var poolSet = new PoolSet();
             poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
             poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
             poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
             poolSet.RegisterPool(PrefabConsts.HERO_UI, heroUiPool);
+            poolSet.RegisterPool(PrefabConsts.LEVEL, levelPool);
             
-            var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus, _playerInput, _bordersGeometryProvider);
+            var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus, _playerInput);
             _updateRunSystems = new EcsSystems(_world, sharedData);
             _updateRunSystems
                 .Add(new FirstLaunchSystem())

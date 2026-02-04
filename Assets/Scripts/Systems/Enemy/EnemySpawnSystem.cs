@@ -30,7 +30,10 @@ namespace Systems.Enemy
         {
             var sharedData = systems.GetShared<SharedData>();
             _world = systems.GetWorld();
-            _bordersGeometryProvider = sharedData.BordersGeometryProvider;
+            if (sharedData.PoolSet.TryGetPool<BordersGeometryProvider>(PrefabConsts.LEVEL, out var levelPool))
+            {
+                levelPool.TryGetObjectByEntity(-1, out _bordersGeometryProvider);   
+            }
 
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPrefabPool);
             sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY, out _enemyPool);
