@@ -54,7 +54,6 @@ namespace Bootstrap
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
                 .Add(eventsBus.GetDestroyEventsSystem()
-                    .IncSingleton<PlayerShootEvent>()
                     .IncSingleton<PlayerMoveEvent>()
                     .IncSingleton<GameOverEvent>()
                     .IncSingleton<RestartEvent>()
@@ -73,14 +72,16 @@ namespace Bootstrap
             var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
             var uiPool = new ObjectPool<MainUi>(_prefabLocator.GetPrefabById(PrefabConsts.MAIN_UI), 1, _uiRoot.transform);
             var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
-            var hpUiPool = new ObjectPool<EnemyUi>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY_UI), parent: _uiRoot.transform);
+            var enemyUiPool = new ObjectPool<EnemyUi>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY_UI), parent: _uiRoot.transform);
+            var bulletPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.BULLET));
             
             poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
             poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
             poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
             poolSet.RegisterPool(PrefabConsts.MAIN_UI, uiPool);
             poolSet.RegisterPool(PrefabConsts.LEVEL, levelPool);
-            poolSet.RegisterPool(PrefabConsts.ENEMY_UI, hpUiPool);
+            poolSet.RegisterPool(PrefabConsts.ENEMY_UI, enemyUiPool);
+            poolSet.RegisterPool(PrefabConsts.BULLET, bulletPool);
             return poolSet;
         }
 

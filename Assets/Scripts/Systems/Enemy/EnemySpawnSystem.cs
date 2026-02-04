@@ -3,6 +3,7 @@ using Components;
 using Configs;
 using Leopotam.EcsLite;
 using Pools;
+using Systems.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Views;
@@ -60,19 +61,8 @@ namespace Systems.Enemy
 
         public void Run(IEcsSystems systems)
         {
-            if (_gameStateFilter.GetEntitiesCount() > 0)
-            {
-                foreach (var gameStateEntity in _gameStateFilter)
-                {
-                    ref var gameState = ref _gameStatePool.Get(gameStateEntity);
-                    if (!gameState.IsRunning)
-                        return;
-                }
-            }
-            else
-            {
+            if (!GameUtils.IsGameRunning(_gameStateFilter, _gameStatePool))
                 return;
-            }
 
             var currentTime = Time.timeSinceLevelLoad;
             var lastSpawnTime = 0f;

@@ -3,6 +3,7 @@ using Components;
 using Events;
 using Leopotam.EcsLite;
 using SevenBoldPencil.EasyEvents;
+using Systems.Utils;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -73,12 +74,8 @@ namespace Systems
         {
             if(_direction == PlayerMoveEvent.Direction.None)
                 return;
-            foreach (var entity in _gameStateFilter)
-            {
-                ref var gameState = ref _gameStatePool.Get(entity);
-                if (!gameState.IsRunning)
-                    return;
-            }
+            if (!GameUtils.IsGameRunning(_gameStateFilter, _gameStatePool))
+                return;
             _eventsBus.NewEventSingleton<PlayerMoveEvent>() = new PlayerMoveEvent(_direction);
         }
     }

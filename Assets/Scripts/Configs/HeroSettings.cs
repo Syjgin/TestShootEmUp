@@ -12,7 +12,8 @@ namespace Configs
         [field: SerializeField] public float MovementSpeed { get; private set; } = 5f;
         
         [Header("Combat Settings")]
-        [field: SerializeField] public float ShootSpeed { get; private set; } = 1f;
+        [field: SerializeField] public float ShootInterval { get; private set; } = 1f;
+        [field: SerializeField] public float ShootSpeed { get; private set; } = 10f;
         [field: SerializeField] public int ShootDamage { get; private set; } = 25;
         
         [Header("Interaction Settings")]
