@@ -22,7 +22,7 @@ namespace Pools
             InitializePool();
         }
         
-        public T CreateObject(int entity)
+        public T CreateObject(int entity = -1)
         {
             T obj;
 

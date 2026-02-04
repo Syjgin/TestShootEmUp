@@ -17,6 +17,7 @@ namespace Systems.Enemy
         private EcsPool<Components.Enemy> _enemyComponentPool;
         private EcsPool<LastEnemySpawnTimestamp> _lastSpawnTimestampPool;
         private EcsPool<GameState> _gameStatePool;
+        private EcsPool<Hp> _hpPool;
         private EcsFilter _lastSpawnFilter;
         private EcsFilter _gameStateFilter;
         private EcsFilter _heroFilter;
@@ -124,19 +125,11 @@ namespace Systems.Enemy
         {
             const int maxAttempts = 50;
             const float minDistance = 1f;
-
-            var camera = _playerInput.camera;
-            if (camera == null)
-                return null;
-
-            var groundCollider = _bordersGeometryProvider.GroundCollider;
-            if (groundCollider == null)
-                return null;
-
-            float maxVisibleDistance = CalculateMaxVisibleDistance(camera, groundCollider);
+            
+            float maxVisibleDistance = CalculateMaxVisibleDistance();
             float spawnDistance = maxVisibleDistance + SpawnMargin;
 
-            Vector3 cameraPosition = camera.transform.position;
+            Vector3 cameraPosition = _playerInput.camera.transform.position;
 
             for (int i = 0; i < maxAttempts; i++)
             {
@@ -169,7 +162,7 @@ namespace Systems.Enemy
             return null;
         }
 
-        private float CalculateMaxVisibleDistance(Camera camera, Collider groundCollider)
+        private float CalculateMaxVisibleDistance()
         {
             Vector2[] viewportCorners =
             {
@@ -180,13 +173,14 @@ namespace Systems.Enemy
             };
 
             float maxDistance = 0f;
+            var camera = _playerInput.camera;
             Vector3 cameraPosition = camera.transform.position;
 
             foreach (var corner in viewportCorners)
             {
                 Ray ray = camera.ViewportPointToRay(new Vector3(corner.x, corner.y, 0));
 
-                if (groundCollider.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
+                if (_bordersGeometryProvider.GroundCollider.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
                 {
                     float distance = Vector3.Distance(cameraPosition, hit.point);
                     maxDistance = Mathf.Max(maxDistance, distance);

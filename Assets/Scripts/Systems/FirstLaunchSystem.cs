@@ -14,7 +14,7 @@ namespace Systems
             var world = systems.GetWorld();
             if(systems.GetShared<SharedData>().PoolSet.TryGetPool<BordersGeometryProvider>(PrefabConsts.LEVEL, out var level))
             {
-                level.CreateObject(-1);
+                level.CreateObject();
             }
             var gameStatePool = world.GetPool<GameState>();
             gameStatePool.Add(world.NewEntity()).SetRunning(true);

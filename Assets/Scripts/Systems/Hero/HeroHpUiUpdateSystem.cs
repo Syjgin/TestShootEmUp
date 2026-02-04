@@ -9,10 +9,10 @@ using Views;
 
 namespace Systems.Hero
 {
-    public class HeroUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
+    public class HeroHpUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EventsBus _eventsBus;
-        private HeroUi _heroUi;
+        private MainUi _mainUi;
         private EcsPool<Hp> _hpPool;
         private EcsFilter _heroFilter;
 
@@ -21,8 +21,8 @@ namespace Systems.Hero
             var sharedData = systems.GetShared<SharedData>();
             _eventsBus = sharedData.EventsBus;
             
-            sharedData.PoolSet.TryGetPool(PrefabConsts.HERO_UI, out ObjectPool<HeroUi> heroUiPool);
-            _heroUi = heroUiPool.CreateObject(-1);
+            sharedData.PoolSet.TryGetPool(PrefabConsts.MAIN_UI, out ObjectPool<MainUi> heroUiPool);
+            _mainUi = heroUiPool.CreateObject();
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
@@ -36,7 +36,7 @@ namespace Systems.Hero
             foreach (var entity in _heroFilter)
             {
                 ref var hp = ref _hpPool.Get(entity);
-                _heroUi.HpText.text = hp.Value.ToString();
+                _mainUi.HpText.text = hp.Value.ToString();
                 break;
             }
         }

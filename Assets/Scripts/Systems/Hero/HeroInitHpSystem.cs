@@ -14,7 +14,7 @@ namespace Systems.Hero
         private HeroSettings _heroSettings;
         private EcsFilter _heroFilter;
         private EcsPool<Hp> _hpPool;
-        private HeroUi _heroUi;
+        private MainUi _mainUi;
 
         public void Init(IEcsSystems systems)
         {

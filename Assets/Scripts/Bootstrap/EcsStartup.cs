@@ -33,13 +33,13 @@ namespace Bootstrap
             var heroPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.HERO), 1);
             var enemyPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY));
             var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
-            var heroUiPool = new ObjectPool<HeroUi>(_prefabLocator.GetPrefabById(PrefabConsts.HERO_UI), 1, _uiRoot.transform);
+            var uiPool = new ObjectPool<MainUi>(_prefabLocator.GetPrefabById(PrefabConsts.MAIN_UI), 1, _uiRoot.transform);
             var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
             var poolSet = new PoolSet();
             poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
             poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
             poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
-            poolSet.RegisterPool(PrefabConsts.HERO_UI, heroUiPool);
+            poolSet.RegisterPool(PrefabConsts.MAIN_UI, uiPool);
             poolSet.RegisterPool(PrefabConsts.LEVEL, levelPool);
             
             var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus, _playerInput);
@@ -49,7 +49,7 @@ namespace Bootstrap
                 .Add(new HeroSpawnSystem())
                 .Add(new HeroInitHpSystem())
                 .Add(new HpChangeApplySystem())
-                .Add(new HeroUiUpdateSystem())
+                .Add(new HeroHpUiUpdateSystem())
                 .Add(new PlayerInputSystem())
                 .Add(new HeroMoveSystem())
                 .Add(new Systems.Enemy.EnemySpawnSystem())

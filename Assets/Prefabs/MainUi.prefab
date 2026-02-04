@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5975449670932404881}
   - component: {fileID: 1706329001650366978}
   m_Layer: 5
-  m_Name: HeroUi
+  m_Name: MainUi
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
