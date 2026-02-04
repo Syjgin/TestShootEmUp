@@ -25,6 +25,7 @@ namespace Systems.Hero
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
+            _hpDirtyPool = world.GetPool<HpDirty>();
             _heroFilter = world.Filter<Components.Hero>().End();
         }
 

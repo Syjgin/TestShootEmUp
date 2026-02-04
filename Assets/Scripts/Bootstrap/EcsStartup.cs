@@ -45,6 +45,7 @@ namespace Bootstrap
                 .Add(new HeroMoveSystem())
                 .Add(new EnemySpawnSystem())
                 .Add(new EnemyHpUiUpdateSystem())
+                .Add(new EnemyHpUiPositionSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
