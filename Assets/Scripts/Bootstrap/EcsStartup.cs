@@ -3,6 +3,7 @@ using Events;
 using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
+using Systems;
 using UnityEngine;
 using Views;
 
@@ -27,19 +28,20 @@ namespace Bootstrap
             var sharedData = new SharedData(heroSettings, _enemySettings, heroPool, enemyPool, moneyPool, eventsBus);
             _systems = new EcsSystems(_world, sharedData);
             _systems
+                .Add(new FirstLaunchSystem())
+                .Add(new HeroSpawnSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
                 
 #if UNITY_EDITOR
-                // add debug systems for custom worlds here, for example:
-                // .Add (new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem ("events"))
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
                 .Add(eventsBus.GetDestroyEventsSystem()
                     .IncSingleton<PlayerShootEvent>()
                     .IncSingleton<PlayerMoveEvent>()
                     .IncSingleton<GameOverEvent>()
+                    .IncSingleton<RestartEvent>()
                 )
                 .Init();
         }
