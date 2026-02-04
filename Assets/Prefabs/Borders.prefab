@@ -131,6 +131,7 @@ MonoBehaviour:
   - {fileID: 1390348649811123787}
   - {fileID: 2194290275349457536}
   - {fileID: 6653450286729507829}
+  <GroundCollider>k__BackingField: {fileID: 6652821270999923185}
 --- !u!1 &4873220115319705739
 GameObject:
   m_ObjectHideFlags: 0

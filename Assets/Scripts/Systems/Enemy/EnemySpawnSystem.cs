@@ -4,6 +4,7 @@ using Configs;
 using Leopotam.EcsLite;
 using Pools;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Views;
 
 namespace Systems.Enemy
@@ -19,9 +20,10 @@ namespace Systems.Enemy
         private EcsFilter _lastSpawnFilter;
         private EcsFilter _gameStateFilter;
         private EcsFilter _heroFilter;
-        
+        private PlayerInput _playerInput;
+
         private float _spawnInterval;
-        private float _spawnDistanceFromHero;
+        private const float SpawnMargin = 2f;
         private EcsWorld _world;
 
         public void Init(IEcsSystems systems)
@@ -29,13 +31,13 @@ namespace Systems.Enemy
             var sharedData = systems.GetShared<SharedData>();
             _world = systems.GetWorld();
             _bordersGeometryProvider = sharedData.BordersGeometryProvider;
-            
+
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPrefabPool);
             sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY, out _enemyPool);
-            
+
             _spawnInterval = sharedData.EnemySettings.SpawnInterval;
-            _spawnDistanceFromHero = sharedData.EnemySettings.SpawnDistanceFromHero;
-            
+            _playerInput = sharedData.PlayerInput;
+
             var world = systems.GetWorld();
             _enemyComponentPool = world.GetPool<Components.Enemy>();
             _lastSpawnTimestampPool = world.GetPool<LastEnemySpawnTimestamp>();
@@ -64,7 +66,7 @@ namespace Systems.Enemy
             var currentTime = Time.timeSinceLevelLoad;
             float lastSpawnTime = 0f;
             bool hasLastSpawn = false;
-            
+
             foreach (var entity in _lastSpawnFilter)
             {
                 ref var timestamp = ref _lastSpawnTimestampPool.Get(entity);
@@ -90,14 +92,14 @@ namespace Systems.Enemy
 
             if (!foundHero)
                 return;
-            
+
             Vector3? spawnPosition = FindValidSpawnPosition(heroPosition);
             if (!spawnPosition.HasValue)
                 return;
 
             var enemyEntity = _world.NewEntity();
             _enemyComponentPool.Add(enemyEntity);
-            
+
             var enemyPrefab = _enemyPool.CreateObject(enemyEntity);
             enemyPrefab.transform.position = spawnPosition.Value;
 
@@ -107,7 +109,7 @@ namespace Systems.Enemy
                 {
                     _lastSpawnTimestampPool.Get(entity).Set(currentTime);
                     break;
-                }   
+                }
             }
             else
             {
@@ -117,16 +119,29 @@ namespace Systems.Enemy
 
         private Vector3? FindValidSpawnPosition(Vector3 heroPosition)
         {
-            const int MAX_ATTEMPTS = 50;
-            const float MIN_DISTANCE = 1f;
+            const int maxAttempts = 50;
+            const float minDistance = 1f;
 
-            for (int i = 0; i < MAX_ATTEMPTS; i++)
+            var camera = _playerInput.camera;
+            if (camera == null)
+                return null;
+
+            var groundCollider = _bordersGeometryProvider.GroundCollider;
+            if (groundCollider == null)
+                return null;
+
+            float maxVisibleDistance = CalculateMaxVisibleDistance(camera, groundCollider);
+            float spawnDistance = maxVisibleDistance + SpawnMargin;
+
+            Vector3 cameraPosition = camera.transform.position;
+
+            for (int i = 0; i < maxAttempts; i++)
             {
-                Vector2 randomCircle = Random.insideUnitCircle * _spawnDistanceFromHero;
+                Vector2 randomDirection = Random.insideUnitCircle.normalized;
                 Vector3 candidatePosition = new Vector3(
-                    heroPosition.x + randomCircle.x,
+                    cameraPosition.x + randomDirection.x * spawnDistance,
                     heroPosition.y,
-                    heroPosition.z + randomCircle.y
+                    cameraPosition.z + randomDirection.y * spawnDistance
                 );
 
                 bool isValidPosition = true;
@@ -134,8 +149,8 @@ namespace Systems.Enemy
                 {
                     Vector3 closestPointOnBorder = border.ClosestPoint(candidatePosition);
                     float distanceToBorder = Vector3.Distance(candidatePosition, closestPointOnBorder);
-                    
-                    if (distanceToBorder < MIN_DISTANCE)
+
+                    if (distanceToBorder < minDistance)
                     {
                         isValidPosition = false;
                         break;
@@ -149,6 +164,38 @@ namespace Systems.Enemy
             }
 
             return null;
+        }
+
+        private float CalculateMaxVisibleDistance(Camera camera, Collider groundCollider)
+        {
+            Vector2[] viewportCorners =
+            {
+                new(0, 0),
+                new(0, 1),
+                new(1, 0),
+                new(1, 1)
+            };
+
+            float maxDistance = 0f;
+            Vector3 cameraPosition = camera.transform.position;
+
+            foreach (var corner in viewportCorners)
+            {
+                Ray ray = camera.ViewportPointToRay(new Vector3(corner.x, corner.y, 0));
+
+                if (groundCollider.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
+                {
+                    float distance = Vector3.Distance(cameraPosition, hit.point);
+                    maxDistance = Mathf.Max(maxDistance, distance);
+                }
+            }
+
+            if (maxDistance <= 0f)
+            {
+                maxDistance = camera.farClipPlane;
+            }
+
+            return maxDistance;
         }
     }
 }
