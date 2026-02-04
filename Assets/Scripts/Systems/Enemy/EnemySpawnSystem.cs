@@ -14,6 +14,7 @@ namespace Systems.Enemy
         private BordersGeometryProvider _bordersGeometryProvider;
         private ObjectPool<MovableObject> _heroPrefabPool;
         private ObjectPool<MovableObject> _enemyPool;
+        private ObjectPool<EnemyUi> _enemyUiPool;
         private EcsPool<Components.Enemy> _enemyComponentPool;
         private EcsPool<LastEnemySpawnTimestamp> _lastSpawnTimestampPool;
         private EcsPool<GameState> _gameStatePool;
@@ -24,8 +25,10 @@ namespace Systems.Enemy
         private PlayerInput _playerInput;
 
         private float _spawnInterval;
+        private int _initialHp;
         private const float SpawnMargin = 2f;
         private EcsWorld _world;
+        private RaycastHit[] _raycastHits;
 
         public void Init(IEcsSystems systems)
         {
@@ -38,17 +41,21 @@ namespace Systems.Enemy
 
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPrefabPool);
             sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY, out _enemyPool);
-
+            sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY_UI, out _enemyUiPool);
+            
             _spawnInterval = sharedData.EnemySettings.SpawnInterval;
+            _initialHp = sharedData.EnemySettings.MaxHealth;
             _playerInput = sharedData.PlayerInput;
 
             var world = systems.GetWorld();
             _enemyComponentPool = world.GetPool<Components.Enemy>();
             _lastSpawnTimestampPool = world.GetPool<LastEnemySpawnTimestamp>();
             _gameStatePool = world.GetPool<GameState>();
+            _hpPool = world.GetPool<Hp>();
             _lastSpawnFilter = world.Filter<LastEnemySpawnTimestamp>().End();
             _gameStateFilter = world.Filter<GameState>().End();
             _heroFilter = world.Filter<Components.Hero>().End();
+            _raycastHits = new RaycastHit[1];
         }
 
         public void Run(IEcsSystems systems)
@@ -68,8 +75,8 @@ namespace Systems.Enemy
             }
 
             var currentTime = Time.timeSinceLevelLoad;
-            float lastSpawnTime = 0f;
-            bool hasLastSpawn = false;
+            var lastSpawnTime = 0f;
+            var hasLastSpawn = false;
 
             foreach (var entity in _lastSpawnFilter)
             {
@@ -79,11 +86,11 @@ namespace Systems.Enemy
                 break;
             }
 
-            if (hasLastSpawn && (currentTime - lastSpawnTime) < _spawnInterval)
+            if (hasLastSpawn && currentTime - lastSpawnTime < _spawnInterval)
                 return;
 
-            Vector3 heroPosition = Vector3.zero;
-            bool foundHero = false;
+            var heroPosition = Vector3.zero;
+            var foundHero = false;
             foreach (var entity in _heroFilter)
             {
                 if (_heroPrefabPool.TryGetObjectByEntity(entity, out var heroPrefab))
@@ -106,7 +113,10 @@ namespace Systems.Enemy
 
             var enemyPrefab = _enemyPool.CreateObject(enemyEntity);
             enemyPrefab.transform.position = spawnPosition.Value;
-
+            _hpPool.Add(enemyEntity).Init(_initialHp);
+            var enemyUi = _enemyUiPool.CreateObject(enemyEntity);
+            enemyUi.HpText.text = _initialHp.ToString();
+            
             if (_lastSpawnFilter.GetEntitiesCount() > 0)
             {
                 foreach (var entity in _lastSpawnFilter)
@@ -180,11 +190,9 @@ namespace Systems.Enemy
             {
                 Ray ray = camera.ViewportPointToRay(new Vector3(corner.x, corner.y, 0));
 
-                if (_bordersGeometryProvider.GroundCollider.Raycast(ray, out RaycastHit hit, Mathf.Infinity))
-                {
-                    float distance = Vector3.Distance(cameraPosition, hit.point);
-                    maxDistance = Mathf.Max(maxDistance, distance);
-                }
+                Physics.RaycastNonAlloc(ray, _raycastHits, Mathf.Infinity);
+                float distance = Vector3.Distance(cameraPosition, _raycastHits[0].point);
+                maxDistance = Mathf.Max(maxDistance, distance);
             }
 
             if (maxDistance <= 0f)

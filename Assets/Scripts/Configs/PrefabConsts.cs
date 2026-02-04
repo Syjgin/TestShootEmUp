@@ -7,5 +7,6 @@ namespace Configs
         public const string MONEY = "money";
         public const string MAIN_UI = "main_ui";
         public const string LEVEL = "level";
+        public const string ENEMY_UI = "enemy_ui";
     }
 }

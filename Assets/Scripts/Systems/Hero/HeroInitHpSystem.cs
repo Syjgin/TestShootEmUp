@@ -14,7 +14,8 @@ namespace Systems.Hero
         private HeroSettings _heroSettings;
         private EcsFilter _heroFilter;
         private EcsPool<Hp> _hpPool;
-        private MainUi _mainUi;
+        private EcsPool<HpDirty> _hpDirtyPool;
+        private MainUi _hpUi;
 
         public void Init(IEcsSystems systems)
         {
@@ -34,7 +35,7 @@ namespace Systems.Hero
             foreach (var entity in _heroFilter)
             {
                 _hpPool.Add(entity).Init(_heroSettings.MaxHealth);
-                _eventsBus.NewEventSingleton<HeroHpChangedEvent>();
+                _hpDirtyPool.Add(entity);
             }
         }
     }

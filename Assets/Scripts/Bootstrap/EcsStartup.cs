@@ -30,18 +30,8 @@ namespace Bootstrap
             _world = new EcsWorld();
             var eventsBus = new EventsBus();
             
-            var heroPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.HERO), 1);
-            var enemyPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY));
-            var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
-            var uiPool = new ObjectPool<MainUi>(_prefabLocator.GetPrefabById(PrefabConsts.MAIN_UI), 1, _uiRoot.transform);
-            var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
-            var poolSet = new PoolSet();
-            poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
-            poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
-            poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
-            poolSet.RegisterPool(PrefabConsts.MAIN_UI, uiPool);
-            poolSet.RegisterPool(PrefabConsts.LEVEL, levelPool);
-            
+            var poolSet = CreatePrefabPoolSet();
+
             var sharedData = new SharedData(heroSettings, _enemySettings, poolSet, eventsBus, _playerInput);
             _updateRunSystems = new EcsSystems(_world, sharedData);
             _updateRunSystems
@@ -65,12 +55,30 @@ namespace Bootstrap
                     .IncSingleton<PlayerMoveEvent>()
                     .IncSingleton<GameOverEvent>()
                     .IncSingleton<RestartEvent>()
-                    .IncSingleton<HeroHpChangedEvent>()
                 )
                 .Init();
             
             _fixedUpdateRunSystems = new EcsSystems(_world);
             _fixedUpdateRunSystems.Init();
+        }
+
+        private PoolSet CreatePrefabPoolSet()
+        {
+            var poolSet = new PoolSet();
+            var heroPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.HERO), 1);
+            var enemyPool = new ObjectPool<MovableObject>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY));
+            var moneyPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.MONEY));
+            var uiPool = new ObjectPool<MainUi>(_prefabLocator.GetPrefabById(PrefabConsts.MAIN_UI), 1, _uiRoot.transform);
+            var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
+            var hpUiPool = new ObjectPool<EnemyUi>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY_UI), parent: _uiRoot.transform);
+            
+            poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
+            poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
+            poolSet.RegisterPool(PrefabConsts.MONEY, moneyPool);
+            poolSet.RegisterPool(PrefabConsts.MAIN_UI, uiPool);
+            poolSet.RegisterPool(PrefabConsts.LEVEL, levelPool);
+            poolSet.RegisterPool(PrefabConsts.ENEMY_UI, hpUiPool);
+            return poolSet;
         }
 
         void Update()

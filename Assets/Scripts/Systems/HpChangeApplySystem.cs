@@ -11,8 +11,10 @@ namespace Systems
         private EventsBus _eventsBus;
         private EcsFilter _hpChangedFilter;
         private EcsPool<Hp> _hpPool;
+        private EcsPool<Dead> _deadPool;
         private EcsPool<Components.Hero> _heroPool;
         private EcsPool<HpChanged> _hpChangedPool;
+        private EcsPool<HpDirty> _hpDirtyPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -24,6 +26,8 @@ namespace Systems
             _hpPool = world.GetPool<Hp>();
             _heroPool = world.GetPool<Components.Hero>();
             _hpChangedPool = world.GetPool<HpChanged>();
+            _hpDirtyPool = world.GetPool<HpDirty>();
+            _deadPool = world.GetPool<Dead>();
         }
 
         public void Run(IEcsSystems systems)
@@ -33,15 +37,11 @@ namespace Systems
                 var hpChanged = _hpChangedPool.Get(entity);
                 var hp = _hpPool.Get(entity);
                 hp.Change(hpChanged.Amount);
-                
-                var isHero = _heroPool.Has(entity);
-                if (isHero)
+                _hpDirtyPool.Add(entity);
+                if (hp.IsDead)
                 {
-                    _eventsBus.NewEventSingleton<HeroHpChangedEvent>();
-                    if(hp.IsDead)
-                        _eventsBus.NewEventSingleton<GameOverEvent>();
+                    _deadPool.Add(entity);
                 }
-                
                 _hpChangedPool.Del(entity);
             }
         }

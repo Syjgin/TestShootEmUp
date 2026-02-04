@@ -11,32 +11,31 @@ namespace Systems.Hero
 {
     public class HeroHpUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
     {
-        private EventsBus _eventsBus;
-        private MainUi _mainUi;
+        private MainUi _hpUi;
         private EcsPool<Hp> _hpPool;
         private EcsFilter _heroFilter;
+        private EcsPool<HpDirty> _hpDirtyPool;
 
         public void Init(IEcsSystems systems)
         {
             var sharedData = systems.GetShared<SharedData>();
-            _eventsBus = sharedData.EventsBus;
             
             sharedData.PoolSet.TryGetPool(PrefabConsts.MAIN_UI, out ObjectPool<MainUi> heroUiPool);
-            _mainUi = heroUiPool.CreateObject();
+            _hpUi = heroUiPool.CreateObject();
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().End();
+            _hpDirtyPool = world.GetPool<HpDirty>();
+            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().Inc<HpDirty>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
-            if (!_eventsBus.HasEventSingleton<HeroHpChangedEvent>()) return;
-            
             foreach (var entity in _heroFilter)
             {
                 ref var hp = ref _hpPool.Get(entity);
-                _mainUi.HpText.text = hp.Value.ToString();
+                _hpUi.HpText.text = hp.Value.ToString();
+                _hpDirtyPool.Del(entity);
                 break;
             }
         }
