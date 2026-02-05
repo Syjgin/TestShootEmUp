@@ -44,7 +44,7 @@ namespace Systems.Hero
                 
                 if (direction != Vector3.zero)
                 {
-                    var targetPosition = rigidbody.position + direction * _movementSpeed * Time.deltaTime;
+                    var targetPosition = rigidbody.position + direction * _movementSpeed * Time.fixedDeltaTime;
                     rigidbody.MovePosition(targetPosition);
                 }
                 

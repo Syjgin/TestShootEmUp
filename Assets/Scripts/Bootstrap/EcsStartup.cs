@@ -40,12 +40,9 @@ namespace Bootstrap
                 .Add(new FirstLaunchSystem())
                 .Add(new HeroSpawnSystem())
                 .Add(new HeroInitHpSystem())
-                .Add(new BulletSpawnSystem())
                 .Add(new BulletAddDamageSystem())
                 .Add(new HpChangeApplySystem())
                 .Add(new HeroHpUiUpdateSystem())
-                .Add(new PlayerInputSystem())
-                .Add(new EnemySpawnSystem())
                 .Add(new EnemyHpUiUpdateSystem())
                 .Add(new EnemyHpUiPositionSystem())
                 .Add(new DeathApplySystem())
@@ -64,8 +61,12 @@ namespace Bootstrap
             
             _fixedUpdateRunSystems = new EcsSystems(_world, sharedData);
             _fixedUpdateRunSystems
+                .Add(new PlayerInputSystem())
+                .Add(new BulletSpawnSystem())
+                .Add(new EnemySpawnSystem())
                 .Add(new HeroMoveSystem())
                 .Add(new BulletMoveSystem())
+                .Add(new EnemyMoveSystem())
                 .Add(eventsBus.GetDestroyEventsSystem()
                     .IncSingleton<PlayerMoveEvent>()
                 )

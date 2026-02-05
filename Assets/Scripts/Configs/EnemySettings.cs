@@ -13,6 +13,7 @@ namespace Configs
         
         [Header("Combat Settings")]
         [field: SerializeField] public int DamagePerSecond { get; private set; } = 5;
+        [field: SerializeField] public int DamageDistance { get; private set; } = 2;
         
         [Header("Spawn Settings")]
         [field: SerializeField] public float SpawnInterval { get; private set; } = 7f;

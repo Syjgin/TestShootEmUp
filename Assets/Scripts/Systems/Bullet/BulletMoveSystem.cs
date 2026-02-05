@@ -33,7 +33,7 @@ namespace Systems.Bullet
 
                 var transform = bulletObject.transform;
                 var moveDirection = transform.forward;
-                var newPosition = transform.position + moveDirection * _shootSpeed * Time.deltaTime;
+                var newPosition = transform.position + moveDirection * _shootSpeed * Time.fixedDeltaTime;
                 bulletObject.Rigidbody.MovePosition(newPosition);
             }
         }
