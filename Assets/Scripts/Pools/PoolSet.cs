@@ -12,7 +12,7 @@ namespace Pools
             _pools[name] = pool;
         }
         
-        public bool TryGetPool<T>(string name, out ObjectPool<T> pool) where T : MonoBehaviour
+        public bool TryGetPool<T>(string name, out ObjectPool<T> pool) where T : Behaviour
         {
             if (!_pools.TryGetValue(name, out IPool poolInstance))
             {

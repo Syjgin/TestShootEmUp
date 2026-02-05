@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemySettings
   m_EditorClassIdentifier: 
   <MaxHealth>k__BackingField: 100
-  <Speed>k__BackingField: 9
+  <Speed>k__BackingField: 9.5
   <Damage>k__BackingField: 5
   <DamageDistance>k__BackingField: 2
   <DamageInterval>k__BackingField: 1

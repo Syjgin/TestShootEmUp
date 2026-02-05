@@ -27,3 +27,5 @@ MonoBehaviour:
     Prefab: {fileID: 7274394533633381298, guid: 84f1692364a987710a71170d4e1d9fe6, type: 3}
   - Id: bullet
     Prefab: {fileID: 2529545934251251913, guid: 3a4403547ea0bd2558d79748ebb441dd, type: 3}
+  - Id: camera
+    Prefab: {fileID: 8290463826434721086, guid: 3602d5e372053945387093d9bc825ff3, type: 3}

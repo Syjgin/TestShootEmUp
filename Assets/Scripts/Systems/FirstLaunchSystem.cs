@@ -3,6 +3,7 @@ using Components;
 using Configs;
 using Events;
 using Leopotam.EcsLite;
+using UnityEngine;
 using Views;
 
 namespace Systems
@@ -12,9 +13,16 @@ namespace Systems
         public void Init(IEcsSystems systems)
         {
             var world = systems.GetWorld();
-            if(systems.GetShared<SharedData>().PoolSet.TryGetPool<BordersGeometryProvider>(PrefabConsts.LEVEL, out var level))
+            var sharedData = systems.GetShared<SharedData>();
+            if(sharedData.PoolSet.TryGetPool<BordersGeometryProvider>(PrefabConsts.LEVEL, out var levelPool))
             {
-                level.CreateObject();
+                levelPool.CreateObject();
+            }
+
+            if (sharedData.PoolSet.TryGetPool<Camera>(PrefabConsts.CAMERA, out var cameraPool))
+            {
+                var cameraObject = cameraPool.CreateObject();
+                sharedData.PlayerInput.camera = cameraObject;
             }
             var gameStatePool = world.GetPool<GameState>();
             gameStatePool.Add(world.NewEntity()).SetRunning(true);

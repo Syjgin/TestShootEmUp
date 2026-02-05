@@ -14,6 +14,7 @@ namespace Systems
     {
         private ObjectPool<MovableObject> _enemyPool;
         private ObjectPool<MovableObject> _heroPool;
+        private ObjectPool<Camera> _cameraPool;
         private ObjectPool<EnemyUi> _enemyUiPool;
         private EcsPool<Components.Hero> _heroPoolComponent;
         private EcsPool<GameState> _gameStatePool;
@@ -31,6 +32,7 @@ namespace Systems
             sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY, out _enemyPool);
             sharedData.PoolSet.TryGetPool(PrefabConsts.HERO, out _heroPool);
             sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY_UI, out _enemyUiPool);
+            sharedData.PoolSet.TryGetPool(PrefabConsts.CAMERA, out _cameraPool);
 
             _heroPoolComponent = _world.GetPool<Components.Hero>();
             _gameStatePool = _world.GetPool<GameState>();
@@ -50,6 +52,11 @@ namespace Systems
                         ref var gameState = ref _gameStatePool.Get(gameStateEntity);
                         gameState.SetRunning(false);
                         break;
+                    }
+
+                    if (_cameraPool.TryGetObjectByEntity(-1, out var camera))
+                    {
+                        camera.transform.SetParent(camera.transform.parent.parent);
                     }
                     _heroPool.ReturnObject(entity);
                     _eventsBus.NewEventSingleton<GameOverEvent>() = new GameOverEvent();

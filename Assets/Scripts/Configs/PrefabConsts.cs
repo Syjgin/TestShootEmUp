@@ -9,5 +9,6 @@ namespace Configs
         public const string LEVEL = "level";
         public const string ENEMY_UI = "enemy_ui";
         public const string BULLET = "bullet";
+        public const string CAMERA = "camera";
     }
 }

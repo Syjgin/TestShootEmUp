@@ -24,6 +24,7 @@ namespace Systems.Bullet
         private EcsFilter _heroFilter;
         private EcsWorld _world;
         private float _shootInterval;
+        private const float SPAWN_DISTANCE = 0.1f;
 
         public void Init(IEcsSystems systems)
         {
@@ -113,7 +114,7 @@ namespace Systems.Bullet
             var direction = enemyPosition - heroPosition;
             direction.y = 0;
 
-            var spawnPosition = heroPosition + new Vector3(direction.normalized.x, 0, direction.normalized.z);
+            var spawnPosition = heroPosition + new Vector3(direction.normalized.x * SPAWN_DISTANCE, 0, direction.normalized.z * SPAWN_DISTANCE);
             bulletPrefab.transform.position = spawnPosition;
 
             if (direction != Vector3.zero)

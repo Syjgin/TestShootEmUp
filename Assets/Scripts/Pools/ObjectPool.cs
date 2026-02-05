@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Pools
 {
-    public class ObjectPool<T> : IPool where T : MonoBehaviour
+    public class ObjectPool<T> : IPool where T : Behaviour
     {
         private readonly GameObject _prefab;
         private readonly int _initialSize;
