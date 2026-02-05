@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Views
 {
-    public class TriggerableObject : MovableObject, IDisposable
+    public class TriggerableObject : MovableObject
     {
         public delegate void OnTriggerDelegate(TriggerableObject currentObject, Collider otherCollider, bool isEnter);
         public event OnTriggerDelegate TriggeredEvent;
@@ -16,11 +16,6 @@ namespace Views
         private void OnTriggerExit(Collider other)
         {
             TriggeredEvent?.Invoke(this, other, false);
-        }
-
-        public void Dispose()
-        {
-            TriggeredEvent = null;
         }
     }
 }

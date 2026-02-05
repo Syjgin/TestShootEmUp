@@ -84,14 +84,16 @@ namespace Systems.Enemy
                 if (!_lastAttackTimestampPool.Has(enemyEntity))
                 {
                     _lastAttackTimestampPool.Add(enemyEntity).Set(Time.timeSinceLevelLoad);
-                    _hpChangedPool.Add(heroEntity).Init(-_damage);
+                    if(!_hpChangedPool.Has(heroEntity))
+                        _hpChangedPool.Add(heroEntity).Init(-_damage);
                     continue;
                 }
 
                 ref var lastAttack = ref _lastAttackTimestampPool.Get(enemyEntity);
                 if (Time.timeSinceLevelLoad - lastAttack.Timestamp > _damageInterval)
                 {
-                    _hpChangedPool.Add(heroEntity).Init(-_damage);
+                    if(!_hpChangedPool.Has(heroEntity))
+                        _hpChangedPool.Add(heroEntity).Init(-_damage);
                     lastAttack.Set(Time.timeSinceLevelLoad);
                 }
             }

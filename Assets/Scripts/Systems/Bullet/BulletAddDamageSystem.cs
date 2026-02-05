@@ -60,7 +60,7 @@ namespace Systems.Bullet
             
             if (_bulletPool.TryGetEntityByInstanceID(bulletObject.GetInstanceID(), out var bulletEntity))
             {
-                bulletObject.Dispose();
+                bulletObject.TriggeredEvent -= OnBulletTriggered;
                 _bulletPool.ReturnObject(bulletEntity);
                 _bulletComponentPool.Del(bulletEntity);
             }

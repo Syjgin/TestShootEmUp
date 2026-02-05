@@ -45,6 +45,7 @@ namespace Bootstrap
                 .Add(new BulletAddDamageSystem())
                 .Add(new HpChangeApplySystem())
                 .Add(new MoneySpawnSystem())
+                .Add(new MoneyInitSystem())
                 .Add(new HpUiUpdateSystem())
                 .Add(new MoneyUiUpdateSystem())
                 .Add(new EnemyHpUiUpdateSystem())

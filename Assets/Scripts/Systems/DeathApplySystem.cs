@@ -18,8 +18,12 @@ namespace Systems
         private ObjectPool<EnemyUi> _enemyUiPool;
         private EcsPool<Components.Hero> _heroPoolComponent;
         private EcsPool<GameState> _gameStatePool;
+        
+        private EcsFilter _lastEnemySpawnTimestampFilter;
+        
         private EcsFilter _gameStateFilter;
         private EcsFilter _deadFilter;
+        private EcsFilter _allEnemiesFilter;
         private EventsBus _eventsBus;
         private EcsWorld _world;
 
@@ -39,6 +43,8 @@ namespace Systems
 
             _gameStateFilter = _world.Filter<GameState>().End();
             _deadFilter = _world.Filter<Dead>().End();
+            _allEnemiesFilter = _world.Filter<Components.Enemy>().End();
+            _lastEnemySpawnTimestampFilter = _world.Filter<LastEnemySpawnTimestamp>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -51,6 +57,18 @@ namespace Systems
                     {
                         ref var gameState = ref _gameStatePool.Get(gameStateEntity);
                         gameState.SetRunning(false);
+                        foreach (var lastEnemyTimestampEntity in _lastEnemySpawnTimestampFilter)
+                        {
+                            _world.DelEntity(lastEnemyTimestampEntity);
+                            break;
+                        }
+
+                        foreach (var enemyEntity in _allEnemiesFilter)
+                        {
+                            _enemyPool.ReturnObject(enemyEntity);  
+                            _enemyUiPool.ReturnObject(enemyEntity);
+                            _world.DelEntity(enemyEntity);
+                        }
                         break;
                     }
 
