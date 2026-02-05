@@ -5,17 +5,17 @@ namespace Views
 {
     public class TriggerableObject : MovableObject, IDisposable
     {
-        public delegate void OnTriggerDelegate(TriggerableObject currentObject, int otherInstanceId, bool isEnter);
+        public delegate void OnTriggerDelegate(TriggerableObject currentObject, Collider otherCollider, bool isEnter);
         public event OnTriggerDelegate TriggeredEvent;
         
         private void OnTriggerEnter(Collider other)
         {
-            TriggeredEvent?.Invoke(this, other.GetInstanceID(), true);
+            TriggeredEvent?.Invoke(this, other, true);
         }
         
         private void OnTriggerExit(Collider other)
         {
-            TriggeredEvent?.Invoke(this, other.GetInstanceID(), false);
+            TriggeredEvent?.Invoke(this, other, false);
         }
 
         public void Dispose()

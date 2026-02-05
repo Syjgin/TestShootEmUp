@@ -45,10 +45,10 @@ namespace Bootstrap
                 .Add(new HpChangeApplySystem())
                 .Add(new HeroHpUiUpdateSystem())
                 .Add(new PlayerInputSystem())
-                .Add(new HeroMoveSystem())
                 .Add(new EnemySpawnSystem())
                 .Add(new EnemyHpUiUpdateSystem())
                 .Add(new EnemyHpUiPositionSystem())
+                .Add(new DeathApplySystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())
@@ -57,14 +57,19 @@ namespace Bootstrap
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
                 .Add(eventsBus.GetDestroyEventsSystem()
-                    .IncSingleton<PlayerMoveEvent>()
                     .IncSingleton<GameOverEvent>()
                     .IncSingleton<RestartEvent>()
                 )
                 .Init();
             
-            _fixedUpdateRunSystems = new EcsSystems(_world);
-            _fixedUpdateRunSystems.Init();
+            _fixedUpdateRunSystems = new EcsSystems(_world, sharedData);
+            _fixedUpdateRunSystems
+                .Add(new HeroMoveSystem())
+                .Add(new BulletMoveSystem())
+                .Add(eventsBus.GetDestroyEventsSystem()
+                    .IncSingleton<PlayerMoveEvent>()
+                )
+                .Init();
         }
 
         private PoolSet CreatePrefabPoolSet()

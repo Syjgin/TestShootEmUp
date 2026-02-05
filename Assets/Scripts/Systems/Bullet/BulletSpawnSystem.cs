@@ -111,7 +111,7 @@ namespace Systems.Bullet
             var direction = enemyPosition - heroPosition;
             direction.y = 0;
 
-            var spawnPosition = heroPosition + new Vector3(direction.normalized.x * 0.5f, 0, direction.normalized.z * 0.5f);
+            var spawnPosition = heroPosition + new Vector3(direction.normalized.x, 0, direction.normalized.z);
             bulletPrefab.transform.position = spawnPosition;
 
             if (direction != Vector3.zero)

@@ -19,7 +19,7 @@ namespace Pools
             _parent = parent;
             _pooledObjects = new List<T>();
             _activeObjects = new Dictionary<int, T>();
-
+            _activeEntities = new Dictionary<int, int>();
             InitializePool();
         }
         
