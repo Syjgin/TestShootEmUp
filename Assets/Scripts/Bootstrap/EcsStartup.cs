@@ -52,10 +52,6 @@ namespace Bootstrap
                 .Add(new EnemyHpUiPositionSystem())
                 .Add(new DeathApplySystem())
                 .Add(new GameOverUiShowSystem())
-                // register your systems here, for example:
-                // .Add (new TestSystem1 ())
-                // .Add (new TestSystem2 ())
-                
 #if UNITY_EDITOR
                 .Add(new Leopotam.EcsLite.UnityEditor.EcsWorldDebugSystem())
 #endif
