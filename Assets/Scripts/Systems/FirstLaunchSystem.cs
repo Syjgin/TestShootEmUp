@@ -3,6 +3,7 @@ using Components;
 using Configs;
 using Events;
 using Leopotam.EcsLite;
+using Pools;
 using UnityEngine;
 using Views;
 
@@ -23,6 +24,11 @@ namespace Systems
             {
                 var cameraObject = cameraPool.CreateObject();
                 sharedData.PlayerInput.camera = cameraObject;
+            }
+
+            if (sharedData.PoolSet.TryGetPool(PrefabConsts.MAIN_UI, out ObjectPool<MainUi> mainUiPool))
+            {
+                mainUiPool.CreateObject();   
             }
             var gameStatePool = world.GetPool<GameState>();
             gameStatePool.Add(world.NewEntity()).SetRunning(true);

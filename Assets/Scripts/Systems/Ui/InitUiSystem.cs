@@ -6,15 +6,17 @@ using Leopotam.EcsLite;
 using SevenBoldPencil.EasyEvents;
 using Views;
 
-namespace Systems.Hero
+namespace Systems.Ui
 {
-    public class HeroInitHpSystem : IEcsInitSystem, IEcsRunSystem
+    public class InitUiSystem : IEcsInitSystem, IEcsRunSystem
     {
         private EventsBus _eventsBus;
         private HeroSettings _heroSettings;
         private EcsFilter _heroFilter;
         private EcsPool<Hp> _hpPool;
-        private EcsPool<HpUiDirty> _hpDirtyPool;
+        private EcsPool<HeroMoney> _moneyPool;
+        private EcsPool<HpUiDirty> _dirtyHpPool;
+        private EcsPool<MoneyUiDirty> _dirtyMoneyPool;
         private MainUi _hpUi;
 
         public void Init(IEcsSystems systems)
@@ -25,7 +27,9 @@ namespace Systems.Hero
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _hpDirtyPool = world.GetPool<HpUiDirty>();
+            _dirtyHpPool = world.GetPool<HpUiDirty>();
+            _moneyPool = world.GetPool<HeroMoney>();
+            _dirtyMoneyPool = world.GetPool<MoneyUiDirty>();
             _heroFilter = world.Filter<Components.Hero>().End();
         }
 
@@ -36,7 +40,9 @@ namespace Systems.Hero
             foreach (var entity in _heroFilter)
             {
                 _hpPool.Add(entity).Init(_heroSettings.MaxHealth);
-                _hpDirtyPool.Add(entity);
+                _dirtyHpPool.Add(entity);
+                _moneyPool.Add(entity).Init(0);
+                _dirtyMoneyPool.Add(entity);
             }
         }
     }

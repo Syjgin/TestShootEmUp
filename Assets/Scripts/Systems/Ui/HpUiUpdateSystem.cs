@@ -5,39 +5,39 @@ using Leopotam.EcsLite;
 using Pools;
 using Views;
 
-namespace Systems.Enemy
+namespace Systems.Ui
 {
-    public class EnemyHpUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
+    public class HpUiUpdateSystem : IEcsInitSystem, IEcsRunSystem
     {
-        private ObjectPool<EnemyUi> _enemyUiPool;
+        private MainUi _hpUi;
         private EcsPool<Hp> _hpPool;
+        private EcsFilter _heroFilter;
         private EcsPool<HpUiDirty> _hpDirtyPool;
-        private EcsFilter _enemyFilter;
+        private const string HP_FORMAT = "HP: {0}";
 
         public void Init(IEcsSystems systems)
         {
             var sharedData = systems.GetShared<SharedData>();
-            
-            sharedData.PoolSet.TryGetPool(PrefabConsts.ENEMY_UI, out _enemyUiPool);
+
+            if (sharedData.PoolSet.TryGetPool(PrefabConsts.MAIN_UI, out ObjectPool<MainUi> mainUiPool))
+            {
+                mainUiPool.TryGetObjectByEntity(-1, out _hpUi);
+            }
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
             _hpDirtyPool = world.GetPool<HpUiDirty>();
-            _enemyFilter = world.Filter<Hp>().Inc<Components.Enemy>().Inc<HpUiDirty>().End();
+            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().Inc<HpUiDirty>().End();
         }
 
         public void Run(IEcsSystems systems)
         {
-            foreach (var entity in _enemyFilter)
+            foreach (var entity in _heroFilter)
             {
                 ref var hp = ref _hpPool.Get(entity);
-                
-                if (_enemyUiPool.TryGetObjectByEntity(entity, out var enemyUi))
-                {
-                    enemyUi.HpText.text = hp.Value.ToString();
-                }
-                
+                _hpUi.HpText.text = string.Format(HP_FORMAT, hp.Value);
                 _hpDirtyPool.Del(entity);
+                break;
             }
         }
     }

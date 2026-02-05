@@ -1,5 +1,4 @@
 using Bootstrap;
-using Components;
 using Configs;
 using Leopotam.EcsLite;
 using Pools;
@@ -7,7 +6,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Views;
 
-namespace Systems.Enemy
+namespace Systems.Ui
 {
     public class EnemyHpUiPositionSystem : IEcsInitSystem, IEcsRunSystem
     {

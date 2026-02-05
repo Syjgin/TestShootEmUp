@@ -8,6 +8,7 @@ using Systems;
 using Systems.Bullet;
 using Systems.Enemy;
 using Systems.Hero;
+using Systems.Money;
 using Systems.Ui;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -40,14 +41,16 @@ namespace Bootstrap
             _updateRunSystems
                 .Add(new FirstLaunchSystem())
                 .Add(new HeroSpawnSystem())
-                .Add(new HeroInitHpSystem())
+                .Add(new InitUiSystem())
                 .Add(new BulletAddDamageSystem())
                 .Add(new HpChangeApplySystem())
-                .Add(new HeroHpUiUpdateSystem())
+                .Add(new MoneySpawnSystem())
+                .Add(new HpUiUpdateSystem())
+                .Add(new MoneyUiUpdateSystem())
                 .Add(new EnemyHpUiUpdateSystem())
                 .Add(new EnemyHpUiPositionSystem())
                 .Add(new DeathApplySystem())
-                .Add(new GameOverUiShow())
+                .Add(new GameOverUiShowSystem())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())

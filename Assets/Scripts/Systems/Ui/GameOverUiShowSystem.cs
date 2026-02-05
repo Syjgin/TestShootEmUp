@@ -4,12 +4,11 @@ using Events;
 using Leopotam.EcsLite;
 using Pools;
 using SevenBoldPencil.EasyEvents;
-using UnityEngine;
 using Views;
 
 namespace Systems.Ui
 {
-    public class GameOverUiShow : IEcsInitSystem, IEcsRunSystem, IEcsDestroySystem
+    public class GameOverUiShowSystem : IEcsInitSystem, IEcsRunSystem, IEcsDestroySystem
     {
         private MainUi _mainUi;
         private EventsBus _eventsBus;
