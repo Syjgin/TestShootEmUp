@@ -9,6 +9,7 @@ namespace Pools
         private readonly int _initialSize;
         private readonly List<T> _pooledObjects;
         private readonly Dictionary<int, T> _activeObjects;
+        private readonly Dictionary<int, int> _activeEntities;
         private readonly Transform _parent;
 
         public ObjectPool(GameObject prefab, int initialSize = 10, Transform parent = null)
@@ -42,6 +43,7 @@ namespace Pools
 
             obj.gameObject.SetActive(true);
             _activeObjects.Add(entity, obj);
+            _activeEntities.Add(obj.GetInstanceID(), entity);
             return obj;
         }
 
@@ -51,6 +53,7 @@ namespace Pools
             {
                 obj.gameObject.SetActive(false);
                 _activeObjects.Remove(entity);
+                _activeEntities.Remove(obj.GetInstanceID());
                 _pooledObjects.Add(obj);
             }
         }
@@ -58,6 +61,11 @@ namespace Pools
         public bool TryGetObjectByEntity(int entity, out T result)
         {
             return _activeObjects.TryGetValue(entity, out result);
+        }
+
+        public bool TryGetEntityByInstanceID(int instanceID, out int result)
+        {
+            return _activeEntities.TryGetValue(instanceID, out result);
         }
 
         private void InitializePool()

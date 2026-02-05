@@ -41,6 +41,7 @@ namespace Bootstrap
                 .Add(new HeroSpawnSystem())
                 .Add(new HeroInitHpSystem())
                 .Add(new BulletSpawnSystem())
+                .Add(new BulletAddDamageSystem())
                 .Add(new HpChangeApplySystem())
                 .Add(new HeroHpUiUpdateSystem())
                 .Add(new PlayerInputSystem())
