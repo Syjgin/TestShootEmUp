@@ -8,6 +8,7 @@ using Systems;
 using Systems.Bullet;
 using Systems.Enemy;
 using Systems.Hero;
+using Systems.Ui;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Views;
@@ -46,6 +47,7 @@ namespace Bootstrap
                 .Add(new EnemyHpUiUpdateSystem())
                 .Add(new EnemyHpUiPositionSystem())
                 .Add(new DeathApplySystem())
+                .Add(new GameOverUiShow())
                 // register your systems here, for example:
                 // .Add (new TestSystem1 ())
                 // .Add (new TestSystem2 ())

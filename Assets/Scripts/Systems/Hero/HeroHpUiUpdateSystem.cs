@@ -1,10 +1,8 @@
 using Bootstrap;
 using Components;
 using Configs;
-using Events;
 using Leopotam.EcsLite;
 using Pools;
-using SevenBoldPencil.EasyEvents;
 using Views;
 
 namespace Systems.Hero

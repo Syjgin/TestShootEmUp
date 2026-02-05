@@ -31,6 +31,12 @@ namespace Systems.Enemy
         private EcsWorld _world;
         private RaycastHit[] _raycastHits;
 
+        // Кэшированные границы внутренней области
+        private float _minX;
+        private float _maxX;
+        private float _minZ;
+        private float _maxZ;
+
         public void Init(IEcsSystems systems)
         {
             var sharedData = systems.GetShared<SharedData>();
@@ -57,6 +63,39 @@ namespace Systems.Enemy
             _gameStateFilter = world.Filter<GameState>().End();
             _heroFilter = world.Filter<Components.Hero>().End();
             _raycastHits = new RaycastHit[1];
+
+            CalculateLevelBounds();
+        }
+
+        private void CalculateLevelBounds()
+        {
+            if (_bordersGeometryProvider == null || _bordersGeometryProvider.Borders == null || _bordersGeometryProvider.Borders.Length == 0)
+                return;
+
+            _minX = float.MaxValue;
+            _maxX = float.MinValue;
+            _minZ = float.MaxValue;
+            _maxZ = float.MinValue;
+
+            foreach (var border in _bordersGeometryProvider.Borders)
+            {
+                if (border == null) continue;
+                var closestToZero = border.ClosestPoint(Vector3.zero);
+                if(closestToZero.x < _minX)
+                    _minX = closestToZero.x;
+                if (closestToZero.x > _maxX)
+                    _maxX = closestToZero.x;
+                if(closestToZero.z < _minZ)
+                    _minZ = closestToZero.z;
+                if (closestToZero.z > _maxZ)
+                    _maxZ = closestToZero.z;
+            }
+        }
+
+        private bool IsInsideLevelBounds(Vector3 position)
+        {
+            return position.x >= _minX && position.x <= _maxX 
+                && position.z >= _minZ && position.z <= _maxZ;
         }
 
         public void Run(IEcsSystems systems)
@@ -124,7 +163,6 @@ namespace Systems.Enemy
         private Vector3? FindValidSpawnPosition(Vector3 heroPosition)
         {
             const int maxAttempts = 50;
-            const float minDistance = 1f;
             
             float maxVisibleDistance = CalculateMaxVisibleDistance();
             float spawnDistance = maxVisibleDistance + SpawnMargin;
@@ -140,20 +178,7 @@ namespace Systems.Enemy
                     cameraPosition.z + randomDirection.y * spawnDistance
                 );
 
-                bool isValidPosition = true;
-                foreach (var border in _bordersGeometryProvider.Borders)
-                {
-                    Vector3 closestPointOnBorder = border.ClosestPoint(candidatePosition);
-                    float distanceToBorder = Vector3.Distance(candidatePosition, closestPointOnBorder);
-
-                    if (distanceToBorder < minDistance)
-                    {
-                        isValidPosition = false;
-                        break;
-                    }
-                }
-
-                if (isValidPosition)
+                if (IsInsideLevelBounds(candidatePosition))
                 {
                     return candidatePosition;
                 }
