@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: EnemySettings
   m_EditorClassIdentifier: 
   <MaxHealth>k__BackingField: 100
-  <Speed>k__BackingField: 6
-  <DamagePerSecond>k__BackingField: 5
+  <Speed>k__BackingField: 9
+  <Damage>k__BackingField: 5
+  <DamageDistance>k__BackingField: 2
+  <DamageInterval>k__BackingField: 1
   <SpawnInterval>k__BackingField: 7
-  <SpawnDistanceFromHero>k__BackingField: 20
   <CoinDropChance>k__BackingField: 0.5

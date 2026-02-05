@@ -13,7 +13,7 @@ namespace Systems.Enemy
     {
         private ObjectPool<MovableObject> _enemyPool;
         private ObjectPool<MovableObject> _heroPool;
-        private EcsPool<EnemyAttacking> _enemyAttackingPool;
+        private EcsPool<Attacking> _enemyAttackingPool;
         private EcsPool<GameState> _gameStatePool;
         private EcsFilter _enemyFilter;
         private EcsFilter _heroFilter;
@@ -32,10 +32,10 @@ namespace Systems.Enemy
             _speed = sharedData.EnemySettings.Speed;
             _damageDistance = sharedData.EnemySettings.DamageDistance;
 
-            _enemyAttackingPool = world.GetPool<EnemyAttacking>();
+            _enemyAttackingPool = world.GetPool<Attacking>();
             _gameStatePool = world.GetPool<GameState>();
 
-            _enemyFilter = world.Filter<Components.Enemy>().Exc<Dead>().Exc<EnemyAttacking>().End();
+            _enemyFilter = world.Filter<Components.Enemy>().Exc<Dead>().Exc<Attacking>().End();
             _heroFilter = world.Filter<Components.Hero>().End();
             _gameStateFilter = world.Filter<GameState>().End();
         }

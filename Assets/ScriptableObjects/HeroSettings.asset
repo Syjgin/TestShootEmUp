@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: HeroSettings
   m_EditorClassIdentifier: 
   <MaxHealth>k__BackingField: 100
-  <MovementSpeed>k__BackingField: 5
+  <MovementSpeed>k__BackingField: 4
   <ShootInterval>k__BackingField: 1
-  <ShootSpeed>k__BackingField: 10
+  <ShootSpeed>k__BackingField: 8
   <ShootDamage>k__BackingField: 25
   <CoinPickupRadius>k__BackingField: 2

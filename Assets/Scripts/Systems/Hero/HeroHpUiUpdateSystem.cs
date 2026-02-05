@@ -14,7 +14,8 @@ namespace Systems.Hero
         private MainUi _hpUi;
         private EcsPool<Hp> _hpPool;
         private EcsFilter _heroFilter;
-        private EcsPool<HpDirty> _hpDirtyPool;
+        private EcsPool<HpUiDirty> _hpDirtyPool;
+        private const string HP_FORMAT = "HP: {0}";
 
         public void Init(IEcsSystems systems)
         {
@@ -25,8 +26,8 @@ namespace Systems.Hero
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _hpDirtyPool = world.GetPool<HpDirty>();
-            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().Inc<HpDirty>().End();
+            _hpDirtyPool = world.GetPool<HpUiDirty>();
+            _heroFilter = world.Filter<Hp>().Inc<Components.Hero>().Inc<HpUiDirty>().End();
         }
 
         public void Run(IEcsSystems systems)
@@ -34,7 +35,7 @@ namespace Systems.Hero
             foreach (var entity in _heroFilter)
             {
                 ref var hp = ref _hpPool.Get(entity);
-                _hpUi.HpText.text = hp.Value.ToString();
+                _hpUi.HpText.text = string.Format(HP_FORMAT, hp.Value);
                 _hpDirtyPool.Del(entity);
                 break;
             }

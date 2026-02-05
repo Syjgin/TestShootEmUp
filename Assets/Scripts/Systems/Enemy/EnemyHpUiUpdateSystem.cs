@@ -11,7 +11,7 @@ namespace Systems.Enemy
     {
         private ObjectPool<EnemyUi> _enemyUiPool;
         private EcsPool<Hp> _hpPool;
-        private EcsPool<HpDirty> _hpDirtyPool;
+        private EcsPool<HpUiDirty> _hpDirtyPool;
         private EcsFilter _enemyFilter;
 
         public void Init(IEcsSystems systems)
@@ -22,8 +22,8 @@ namespace Systems.Enemy
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _hpDirtyPool = world.GetPool<HpDirty>();
-            _enemyFilter = world.Filter<Hp>().Inc<Components.Enemy>().Inc<HpDirty>().End();
+            _hpDirtyPool = world.GetPool<HpUiDirty>();
+            _enemyFilter = world.Filter<Hp>().Inc<Components.Enemy>().Inc<HpUiDirty>().End();
         }
 
         public void Run(IEcsSystems systems)

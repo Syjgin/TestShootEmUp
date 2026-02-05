@@ -67,6 +67,7 @@ namespace Bootstrap
                 .Add(new HeroMoveSystem())
                 .Add(new BulletMoveSystem())
                 .Add(new EnemyMoveSystem())
+                .Add(new EnemyAttackSystem())
                 .Add(eventsBus.GetDestroyEventsSystem()
                     .IncSingleton<PlayerMoveEvent>()
                 )

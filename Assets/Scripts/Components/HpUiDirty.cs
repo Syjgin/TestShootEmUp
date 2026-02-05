@@ -1,6 +1,6 @@
 namespace Components
 {
-    public struct HpDirty
+    public struct HpUiDirty
     {
         
     }

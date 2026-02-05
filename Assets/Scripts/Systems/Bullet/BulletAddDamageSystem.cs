@@ -57,10 +57,6 @@ namespace Systems.Bullet
             {
                 _hpChangedPool.Add(enemyEntity).Init(-_shootDamage);
             }
-            else
-            {
-                Debug.Log($"bullet collides with object {otherCollider.gameObject}");
-            }
             
             if (_bulletPool.TryGetEntityByInstanceID(bulletObject.GetInstanceID(), out var bulletEntity))
             {

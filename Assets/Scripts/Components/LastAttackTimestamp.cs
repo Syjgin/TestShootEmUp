@@ -1,6 +1,6 @@
 namespace Components
 {
-    public struct LastBulletSpawnTimestamp
+    public struct LastAttackTimestamp
     {
         public float Timestamp { get; private set; }
 

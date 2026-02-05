@@ -14,7 +14,7 @@ namespace Systems.Hero
         private HeroSettings _heroSettings;
         private EcsFilter _heroFilter;
         private EcsPool<Hp> _hpPool;
-        private EcsPool<HpDirty> _hpDirtyPool;
+        private EcsPool<HpUiDirty> _hpDirtyPool;
         private MainUi _hpUi;
 
         public void Init(IEcsSystems systems)
@@ -25,7 +25,7 @@ namespace Systems.Hero
             
             var world = systems.GetWorld();
             _hpPool = world.GetPool<Hp>();
-            _hpDirtyPool = world.GetPool<HpDirty>();
+            _hpDirtyPool = world.GetPool<HpUiDirty>();
             _heroFilter = world.Filter<Components.Hero>().End();
         }
 

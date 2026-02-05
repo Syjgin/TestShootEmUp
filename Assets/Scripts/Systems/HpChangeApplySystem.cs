@@ -10,7 +10,7 @@ namespace Systems
         private EcsPool<Hp> _hpPool;
         private EcsPool<Dead> _deadPool;
         private EcsPool<HpChanged> _hpChangedPool;
-        private EcsPool<HpDirty> _hpDirtyPool;
+        private EcsPool<HpUiDirty> _hpDirtyPool;
 
         public void Init(IEcsSystems systems)
         {
@@ -18,7 +18,7 @@ namespace Systems
             _hpChangedFilter = world.Filter<HpChanged>().End();
             _hpPool = world.GetPool<Hp>();
             _hpChangedPool = world.GetPool<HpChanged>();
-            _hpDirtyPool = world.GetPool<HpDirty>();
+            _hpDirtyPool = world.GetPool<HpUiDirty>();
             _deadPool = world.GetPool<Dead>();
         }
 

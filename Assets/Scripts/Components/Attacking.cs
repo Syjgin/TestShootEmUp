@@ -1,6 +1,6 @@
 namespace Components
 {
-    public struct EnemyAttacking
+    public struct Attacking
     {
     }
 }

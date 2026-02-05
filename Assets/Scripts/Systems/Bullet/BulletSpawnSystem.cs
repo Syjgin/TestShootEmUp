@@ -14,11 +14,11 @@ namespace Systems.Bullet
         private ObjectPool<MovableObject> _heroPool;
         private ObjectPool<MovableObject> _enemyPool;
         private ObjectPool<TriggerableObject> _bulletPool;
-        private EcsPool<LastBulletSpawnTimestamp> _lastBulletSpawnTimestampPool;
+        private EcsPool<LastAttackTimestamp> _lastAttackTimestampPool;
         private EcsPool<GameState> _gameStatePool;
         private EcsPool<Components.Bullet> _bulletPoolComponent;
         private EcsPool<BulletCreated> _bulletCreatedPool;
-        private EcsFilter _lastBulletSpawnFilter;
+        private EcsFilter _lastAttackTimeFilter;
         private EcsFilter _gameStateFilter;
         private EcsFilter _enemyFilter;
         private EcsFilter _heroFilter;
@@ -36,12 +36,12 @@ namespace Systems.Bullet
 
             _shootInterval = sharedData.HeroSettings.ShootInterval;
 
-            _lastBulletSpawnTimestampPool = _world.GetPool<LastBulletSpawnTimestamp>();
+            _lastAttackTimestampPool = _world.GetPool<LastAttackTimestamp>();
             _gameStatePool = _world.GetPool<GameState>();
             _bulletPoolComponent = _world.GetPool<Components.Bullet>();
             _bulletCreatedPool = _world.GetPool<BulletCreated>();
 
-            _lastBulletSpawnFilter = _world.Filter<LastBulletSpawnTimestamp>().End();
+            _lastAttackTimeFilter = _world.Filter<LastAttackTimestamp>().Inc<Components.Hero>().End();
             _gameStateFilter = _world.Filter<GameState>().End();
             _enemyFilter = _world.Filter<Components.Enemy>().Exc<Dead>().End();
             _heroFilter = _world.Filter<Components.Hero>().End();
@@ -54,17 +54,19 @@ namespace Systems.Bullet
 
             var currentTime = Time.timeSinceLevelLoad;
 
-            if (_lastBulletSpawnFilter.GetEntitiesCount() == 0)
+            if (_lastAttackTimeFilter.GetEntitiesCount() == 0)
             {
-                var newEntity = _world.NewEntity();
-                _lastBulletSpawnTimestampPool.Add(newEntity).Set(currentTime);
+                foreach (var entity in _heroFilter)
+                {
+                    _lastAttackTimestampPool.Add(entity).Set(currentTime);    
+                }
                 return;
             }
 
             float lastSpawnTime = 0f;
-            foreach (var entity in _lastBulletSpawnFilter)
+            foreach (var entity in _lastAttackTimeFilter)
             {
-                ref var timestamp = ref _lastBulletSpawnTimestampPool.Get(entity);
+                ref var timestamp = ref _lastAttackTimestampPool.Get(entity);
                 lastSpawnTime = timestamp.Timestamp;
                 break;
             }
@@ -121,9 +123,9 @@ namespace Systems.Bullet
 
             _bulletCreatedPool.Add(bulletEntity);
 
-            foreach (var entity in _lastBulletSpawnFilter)
+            foreach (var entity in _lastAttackTimeFilter)
             {
-                _lastBulletSpawnTimestampPool.Get(entity).Set(currentTime);
+                _lastAttackTimestampPool.Get(entity).Set(currentTime);
                 break;
             }
         }
