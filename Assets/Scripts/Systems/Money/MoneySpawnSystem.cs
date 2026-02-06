@@ -37,7 +37,7 @@ namespace Systems.Money
         {
             foreach (var entity in _deadEnemyFilter)
             {
-                if (!(Random.value > _coinDropChance)) continue;
+                if (!(Random.value <= _coinDropChance)) continue;
                 if (!_enemyPool.TryGetObjectByEntity(entity, out var enemyObject)) continue;
                 var spawnPosition = enemyObject.transform.position;
                         
