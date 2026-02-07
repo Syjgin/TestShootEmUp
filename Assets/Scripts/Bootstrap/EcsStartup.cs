@@ -86,7 +86,7 @@ namespace Bootstrap
             var levelPool = new ObjectPool<BordersGeometryProvider>(_prefabLocator.GetPrefabById(PrefabConsts.LEVEL), 1);
             var enemyUiPool = new ObjectPool<EnemyUi>(_prefabLocator.GetPrefabById(PrefabConsts.ENEMY_UI), parent: _uiRoot.transform);
             var bulletPool = new ObjectPool<TriggerableObject>(_prefabLocator.GetPrefabById(PrefabConsts.BULLET));
-            var cameraPool = new ObjectPool<Camera>(_prefabLocator.GetPrefabById(PrefabConsts.CAMERA));
+            var cameraPool = new ObjectPool<Camera>(_prefabLocator.GetPrefabById(PrefabConsts.CAMERA), 1);
             
             poolSet.RegisterPool(PrefabConsts.HERO, heroPool);
             poolSet.RegisterPool(PrefabConsts.ENEMY, enemyPool);
